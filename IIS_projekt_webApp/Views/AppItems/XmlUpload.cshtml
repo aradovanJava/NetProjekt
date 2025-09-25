@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Upload XML";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@if (ViewBag.Message != null)
+{
+    <div class="alert alert-success">@ViewBag.Message</div>
+}
+
+@foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+{
+    <div class="alert alert-danger">@error.ErrorMessage</div>
+}
+
+<div class="col-md-6">
+    <h3>Validate with XSD</h3>
+    <form asp-action="UploadWithXsd" asp-controller="AppItems" enctype="multipart/form-data">
+        <div class="form-group d-flex align-items-center gap-2">
+            <label for="xmlFileXsd">XML File</label>
+            <input type="file" name="xmlFile" id="xmlFileXsd" accept=".xml" class="form-control" required />
+            <button type="submit" class="btn btn-primary">Upload (XSD)</button>
+        </div>        
+    </form>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <h3>Validate with RNG</h3>
+        <form asp-action="UploadWithRng" asp-controller="AppItems" enctype="multipart/form-data">
+            <div class="form-group d-flex align-items-center gap-2">
+                <label for="xmlFileRng">XML File</label>
+                <input type="file" name="xmlFile" id="xmlFileRng" accept=".xml" class="form-control" required />
+                <button type="submit" class="btn btn-primary">Upload (RNG)</button>
+            </div>
+            
+        </form>
+    </div>
+
+    
+</div>

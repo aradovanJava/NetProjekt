@@ -1,0 +1,31 @@
+﻿@{
+    ViewData["Title"] = "DHMZ data Filter";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger text-danger" role="alert">
+        @ViewBag.Error
+    </div>
+}
+
+
+<div class="form-control">
+    <form asp-action="GetTemperature">
+        <label class="form-label">City:</label>
+        <input type="text" class="form-control" name="city" />
+        <button type="submit" class="btn btn-primary mt-2">Go</button>
+    </form>
+</div>
+
+@if (ViewBag.Results != null)
+{
+    <div>
+        @foreach (var res in ViewBag.Results)
+        {
+            <p>@res</p>
+        }
+    </div>
+}

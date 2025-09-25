@@ -1,0 +1,6 @@
+@IIS_projekt_HostAddress = http://localhost:5283
+
+GET {{IIS_projekt_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

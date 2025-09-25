@@ -1,0 +1,36 @@
+﻿<grammar xmlns="http://relaxng.org/ns/structure/1.0"
+         datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes"
+         ns="">
+
+	<start>
+		<element name="notes">
+			<oneOrMore>
+				<element name="item">
+					<group>
+						<element name="title">
+							<text/>
+						</element>
+						<element name="display_title">
+							<text/>
+						</element>
+						<element name="likes">
+							<data type="nonNegativeInteger"/>
+						</element>
+						<element name="comments_count">
+							<data type="nonNegativeInteger"/>
+						</element>
+						<element name="share_count">
+							<data type="nonNegativeInteger"/>
+						</element>
+						<element name="price">
+							<data type="decimal">
+								<param name="minInclusive">0</param>
+							</data>
+						</element>
+					</group>
+				</element>
+			</oneOrMore>
+		</element>
+	</start>
+
+</grammar>
